@@ -1,31 +1,44 @@
-<!--page {"title": "PG Management App", "label": "PG Management App", "nav": "projects", "priority": 0.8, "description": "The PG management app Avula Hariswara Reddy built for his family's PG in Hyderabad: 250+ beds, rent-note OCR, WhatsApp receipts and roles.", "project": {"name": "PG Management App", "keywords": "property management, React, TypeScript, Supabase, Gemini OCR, WhatsApp API"}, "hero": {"h1": "PG Management App", "lede": "My father runs Bhagya Lakshmi PG, homes for women across three properties in Hyderabad. This is the app the business runs on every day."}} -->
+<!--page {"title": "Bhagya Lakshmi PG: digital systems for everyday operations", "label": "Bhagya Lakshmi PG", "nav": "projects", "priority": 0.9, "description": "How Hariswara Reddy Avula built the management app, resident portal and AI record reading his family's three women's hostels (550+ beds) use.", "project": {"name": "Bhagya Lakshmi PG management app and resident portal", "keywords": "property management, React, TypeScript, Supabase, Gemini, handwriting recognition, WhatsApp, resident portal"}, "hero": {"h1": "Bhagya Lakshmi PG", "lede": "Building digital systems for everyday operations at my family's three women's hostels in Hyderabad, with a combined capacity of more than 550 beds."}} -->
 <section class="sec flush">
   <div class="wrap">
-    <dl class="facts"><div><dt>My role</dt><dd>Everything, from planning to deployment</dd></div><div><dt>Type</dt><dd>Family business, private</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Supabase, Gemini, Meta WhatsApp API</dd></div><div><dt>Scale</dt><dd>250+ beds across 3 properties</dd></div></dl>
-    <p class="detail-links note-line">It's private and needs a login, so there's no public link.</p>
+    <dl class="facts"><div><dt>My role</dt><dd>Student Developer &amp; Digital Operations Lead</dd></div><div><dt>Since</dt><dd>February 2025</dd></div><div><dt>Scale</dt><dd>550+ beds across three hostels</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Supabase, Gemini API, WhatsApp messaging</dd></div></dl>
+    <p class="detail-links note-line">The management app and the resident portal hold private records and need a login, so there's no public link. The screenshots use blurred figures or sample data.</p>
     <div class="detail">
       <div class="detail-body">
-        <h2>Why I built it</h2>
-        <p>With more than 250 beds, registers and notebooks weren't keeping up, and my father was looking at paid rental software. I decided to build our own instead, shaped around how the PG actually works. It took several days of focused work to get right.</p>
-        <h2>What it does</h2>
-        <ul class="ticks"><li>Occupancy, collections and dues for every property on one dashboard</li><li>Tenant records, rent and dues for the whole business</li><li>New properties can be added without changing any code</li><li>Branded receipts made on demand in the PG's own colours</li><li>Messages to tenants through the Meta WhatsApp API</li></ul>
+        <h2>Where it started</h2>
+        <p>My family runs Bhagya Lakshmi PG, three hostels for women in Hyderabad. I started by helping with its website and online presence. The bigger problem turned out to be inside the business: registers and notebooks weren't keeping up, and the alternative was paid third-party software that didn't fit how the PG works. So I built our own.</p>
+
+        <h2>The management app</h2>
+        <p>The app staff use every day. It replaced the paid software the business had been using.</p>
+        <ul class="ticks"><li>Occupancy across all three hostels, down to each room and bed</li><li>Rent collections and outstanding dues for every resident</li><li>Owner and staff logins, with what each person can see enforced on the server rather than just hidden on screen</li><li>WhatsApp messages to residents, and receipts made on demand</li><li>Works on a phone, and installs like an app</li></ul>
+
         <h2>Reading the paper we already use</h2>
-        <p>A lot of the PG still runs on paper: handwritten rent notes, and a printed guest details form every new tenant fills in. The app has two OCR flows built on the Gemini API. One reads rent notes. The other knows the layout of our own tenant form and fills in each field of a new tenant's record from a photo.</p>
-        <h2>Owner and manager access</h2>
-        <p>Owners see everything. Managers get what they need to run a property day to day, but not the financial records. Those limits are enforced on the server, not just hidden in the app.</p>
-        <h2>Fast on a phone</h2>
-        <p>It's a mobile-first web app. Database queries are kept lean with caching and pagination, so it stays quick even on mobile data. The public side of the business is the <a href="/projects/bhagya-lakshmi-pg-website">Bhagya Lakshmi PG website</a>.</p>
+        <p>A lot of the PG still runs on handwriting: rent slips, a collection book, and a printed registration form every new resident fills in. Instead of asking staff to stop writing, I used the Gemini API so the app can read those pages from a photo.</p>
+        <p>The important decision was what the AI is allowed to do. It reads and suggests; a person confirms. For rent, each entry from the collection book is shown for review, and only a confirmed entry becomes a payment, with a check that stops the same entry being recorded twice. Testing against real pages showed me where the reading went wrong, such as a handwritten 4 that looked like something else, and I fixed those cases one by one.</p>
+
+        <h2>A portal for residents</h2>
+        <p>The management app is for staff. Residents needed their own view, so I built a separate portal for them.</p>
+        <ul class="ticks"><li>Residents sign in with their mobile number and a one-time code sent on WhatsApp</li><li>New residents complete their registration on their phone: photo, parents' details, address, emergency contact and ID</li><li>They can see what they owe, their payments and receipts, their room details and notices from the office, and ask for help</li><li>Registrations go to the owner, who reviews and approves them inside the management app</li></ul>
+        <p>Because this is a hostel for women, I treated privacy as part of the design rather than an extra. The portal runs on its own database and receives only what residents need to see. ID numbers, staff records and expenses stay in the management app. Every request is checked against the signed-in resident, so one resident can never see another's details, and uploaded photos and IDs are encrypted before they're stored.</p>
+
+        <h2>The website and ads</h2>
+        <p>On the public side, I designed and launched <a href="https://bhagyalakshmi-pg.com" target="_blank" rel="noopener">bhagyalakshmi-pg.com</a>, and I run the Meta ad campaigns that bring in inquiries from prospective residents. <a href="/projects/bhagya-lakshmi-pg-website">More about the website</a>.</p>
+
         <h2>What I learned</h2>
-        <p>Software for a real business has to fit how people already work, not the other way round. The managers weren't going to stop writing rent notes, so the app had to learn to read them.</p>
+        <p>Software for a real business has to fit how people already work. Staff weren't going to stop writing rent slips, so the app learned to read them. And the more personal the information, the more carefully you have to decide who sees what. That question shaped the resident portal more than any feature did.</p>
       </div>
-      <div class="detail-vis"><div class="phone"><img src="/assets/shot-pg-app.webp" width="380" height="620" alt="PG app dashboard showing 93.4% occupancy" loading="lazy"></div></div>
+      <div class="detail-vis">
+        <div class="phone"><img src="/assets/shot-pg-app.webp" width="380" height="620" alt="Management app dashboard with occupancy, collections and outstanding dues cards; the figures are blurred" loading="lazy"></div>
+        <p class="vis-cap">Management app, figures blurred</p>
+        <div class="phone"><img src="/assets/shot-tenant-portal.webp" width="570" height="930" alt="Resident portal home screen showing a sample resident's room, a notice from the office and the rent due this month" loading="lazy"></div>
+        <p class="vis-cap">Resident portal, sample data</p>
+      </div>
     </div>
   </div>
 </section>
 <section class="sec flush">
   <div class="wrap">
-    <h2 class="h-sm">More projects</h2>
-    <div class="related"><a class="rel-card" href="/projects/vedasri-traders"><b>Vedasri Traders</b><span>Online grocery store for our family shop</span><svg class="ico"><use href="#i-arrow-right"/></svg></a><a class="rel-card" href="/projects/udhaarai"><b>UdhaarAI</b><span>Reads kirana credit notebooks, built in 2 days</span><svg class="ico"><use href="#i-arrow-right"/></svg></a><a class="rel-card" href="/projects/hitex-health-nest"><b>Hitex Health Nest</b><span>A clinic's website and its first steps online</span><svg class="ico"><use href="#i-arrow-right"/></svg></a><a class="rel-card" href="/projects/bhagya-lakshmi-pg-website"><b>Bhagya Lakshmi PG website</b><span>Public website for our family's PG</span><svg class="ico"><use href="#i-arrow-right"/></svg></a></div>
-    <div class="cta-band"><p>Want something like this for your business?</p><a class="btn btn-pri" href="/enquiry">Send an enquiry <svg class="ico"><use href="#i-arrow-up-right"/></svg></a></div>
+    <h2 class="h-sm">More work</h2>
+    <div class="related"><a class="rel-card" href="/projects/bhagya-lakshmi-pg-website"><b>Bhagya Lakshmi PG website</b><span>The public side: website and Meta ads</span><svg class="ico"><use href="#i-arrow-right"/></svg></a><a class="rel-card" href="/projects/hitex-health-nest"><b>Hitex Health Nest</b><span>A polyclinic's website and outreach</span><svg class="ico"><use href="#i-arrow-right"/></svg></a><a class="rel-card" href="/projects/udhaarai"><b>UdhaarAI</b><span>Reads handwritten credit books</span><svg class="ico"><use href="#i-arrow-right"/></svg></a></div>
   </div>
 </section>

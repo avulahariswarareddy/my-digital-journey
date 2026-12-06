@@ -16,21 +16,20 @@ const PROD = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production';
 const ON_VERCEL = !!process.env.VERCEL;
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const NAME = 'Avula Hariswara Reddy';
-const ALT_NAMES = ['Hariswara Reddy', 'Harishwar Reddy', 'Hariswar Reddy', 'Hariswara Reddy Avula', 'Harishwar Reddy Avula', 'A Harishwar Reddy', 'Avula Harishwar Reddy'];
+const NAME = 'Hariswara Reddy Avula';
+const ALT_NAMES = ['Avula Hariswara Reddy', 'Hariswara Reddy', 'Harishwar Reddy', 'Hariswar Reddy', 'Harishwar Reddy Avula', 'A Harishwar Reddy', 'Avula Harishwar Reddy'];
 const PERSON = {
   '@type': 'Person', '@id': `${SITE}/#person`, name: NAME, alternateName: ALT_NAMES,
   url: `${SITE}/`, image: `${SITE}/assets/me-photo.webp`,
-  description: 'Class 12 student from Hyderabad who learns by building tools for real businesses, and is heading into an undergraduate degree in AI and machine learning.',
+  description: 'High school senior in Hyderabad, graduating in 2027, who learns by building digital tools for real businesses.',
   jobTitle: 'Student', email: 'mailto:avulahariswarareddy@gmail.com',
   address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
-  affiliation: { '@type': 'EducationalOrganization', name: 'Resonance Global Campus, Hyderabad' },
+  affiliation: { '@type': 'EducationalOrganization', name: 'Resonance Junior College, Hyderabad' },
   alumniOf: [
-    { '@type': 'EducationalOrganization', name: 'Bhashyam Blooms School, Maheswaram' },
-    { '@type': 'EducationalOrganization', name: 'Jain Heritage Cambridge School, Kondapur' }
+    { '@type': 'EducationalOrganization', name: 'Bhashyam Blooms School, Maheswaram' }
   ],
   memberOf: [{ '@type': 'Organization', name: 'Robin Hood Army' }, { '@type': 'Organization', name: 'The Knowledge Society' }],
-  knowsAbout: ['Artificial intelligence', 'Machine learning', 'Web development', 'Next.js', 'React', 'TypeScript', 'Supabase', 'Python', 'OCR', 'Robotics', 'Arduino'],
+  knowsAbout: ['Application development', 'Website development', 'Python', 'Meta Ads', 'Artificial intelligence', 'Robotics'],
   sameAs: ['https://github.com/avulahariswarareddy', 'https://www.instagram.com/harishwar_reddy_avula/', 'https://my-portfoliogit-s24yeckj6yxcos4ve6ymyf.streamlit.app/']
 };
 const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: NAME, alternateName: ALT_NAMES, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#person` } };
